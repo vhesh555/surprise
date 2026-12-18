@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Gift for My Dear Ammmu</title>
+<style>
+  :root { --rose:#d94f78; --deep:#7e294c; --cream:#fff8f5; --gold:#f4c96b; }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; min-height:100vh; display:grid; place-items:center; overflow-x:hidden;
+    background: radial-gradient(circle at top, #fff0f3, #f8dce5 55%, #f2cbd8);
+    color:#54283a; font-family: Georgia, 'Times New Roman', serif;
+  }
+  .wrap { width:min(92vw,720px); text-align:center; padding:34px 18px 50px; }
+  .eyebrow { letter-spacing:.22em; text-transform:uppercase; font:600 11px Arial,sans-serif; color:#a34c6b; }
+  h1 { font-size:clamp(30px,6vw,48px); margin:12px 0 8px; font-weight:normal; }
+  .intro { font:15px/1.6 Arial,sans-serif; color:#87566a; margin:0 auto 30px; max-width:440px; }
+  .gift-button { border:0; background:none; cursor:pointer; padding:12px; -webkit-tap-highlight-color:transparent; }
+  .gift { position:relative; width:190px; height:170px; margin:10px auto 8px; filter:drop-shadow(0 18px 18px #a33e6340); transition:transform .35s; }
+  .gift-button:hover .gift { transform:translateY(-7px) rotate(-2deg); }
+  .box { position:absolute; bottom:0; left:15px; width:160px; height:112px; border-radius:9px 9px 14px 14px; background:linear-gradient(110deg,#d94f78,#b83260); }
+  .lid { position:absolute; top:37px; left:5px; width:180px; height:34px; border-radius:8px; background:linear-gradient(110deg,#f07897,#c53d6a); transform-origin:12% 90%; transition:transform .8s cubic-bezier(.2,.8,.2,1), top .8s; z-index:3; }
+  .ribbon-v { position:absolute; z-index:2; top:37px; left:83px; width:24px; height:133px; background:linear-gradient(90deg,#f8d77f,#ffe9a8,#e9b84e); }
+  .ribbon-h { position:absolute; z-index:4; top:76px; left:15px; width:160px; height:17px; background:#f5d17a; }
+  .bow { position:absolute; z-index:5; top:7px; left:67px; width:58px; height:38px; }
+  .bow:before,.bow:after { content:""; position:absolute; width:31px; height:27px; border:8px solid #f5d17a; border-radius:70% 70% 15% 70%; }
+  .bow:before { left:0; transform:rotate(25deg); }
+  .bow:after { right:0; transform:scaleX(-1) rotate(25deg); }
+  .gift-button.open .lid { top:-28px; transform:rotate(-28deg) translate(-20px,-8px); }
+  .gift-button.open .bow { transform:translate(-16px,-35px) rotate(-20deg); transition:transform .7s; }
+  .hint { font:600 13px Arial,sans-serif; color:#9a4765; margin-top:13px; }
+  .letter {
+    display:none; text-align:left; margin:32px auto 0; padding:clamp(24px,5vw,48px);
+    max-width:630px; background:rgba(255,252,249,.96); border:1px solid #f1d5dc;
+    border-radius:18px; box-shadow:0 20px 55px #8c36501f; animation:appear .9s ease both;
+  }
+  .letter.show { display:block; }
+  .letter .to { font:italic 18px Georgia,serif; color:#b13e68; }
+  .letter h2 { font-size:clamp(27px,5vw,36px); font-weight:normal; margin:10px 0 22px; color:#79314d; }
+  .letter p { font-size:17px; line-height:1.85; margin:0 0 17px; }
+  .signature { text-align:right; font-style:italic; font-size:20px; color:#a43d64; margin-top:26px; }
+  .heart { color:#d94f78; }
+  .tiny { font:12px Arial,sans-serif; color:#a36a7f; margin-top:24px; }
+  @keyframes appear { from {opacity:0; transform:translateY(16px)} to {opacity:1; transform:translateY(0)} }
+  .sparkle { position:fixed; pointer-events:none; color:#fff; animation:float 4s linear infinite; opacity:.7; }
+  @keyframes float { from{transform:translateY(105vh) rotate(0)} to{transform:translateY(-10vh) rotate(260deg);opacity:0} }
+  @media (prefers-reduced-motion:reduce) { *,*::before,*::after {animation:none!important;transition:none!important;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">A little something from my heart</div>
+  <h1>For someone truly special</h1>
+  <p class="intro">I have a little gift for you. Tap the box and open what I have been keeping in my heart. 💗</p>
+
+  <button class="gift-button" id="giftButton" aria-label="Open your gift">
+    <div class="gift" aria-hidden="true">
+      <div class="box"></div><div class="ribbon-v"></div><div class="ribbon-h"></div>
+      <div class="lid"></div><div class="bow"></div>
+    </div>
+    <div class="hint" id="hint">TAP TO OPEN YOUR GIFT ✨</div>
+  </button>
+
+  <article class="letter" id="letter">
+    <div class="to">To my dear Ammmu,</div>
+    <h2>A letter for you <span class="heart">♥</span></h2>
+
+    <p>I wish you could see yourself through my eyes for just a moment. Maybe then you would understand how beautiful you are to me—not only because of the way you look, but because of the person you are.</p>
+
+    <p>Your eyes are one of my favourite things about you. They have a beauty I can never quite put into words. When I look into them, I see warmth, kindness, and a little bit of magic. I could get lost in them and still never get tired of looking. They make ordinary moments feel special, and sometimes one look from you says more than a thousand words ever could.</p>
+
+    <p>Your smile, your little expressions, the way you laugh, and all the small things you might not even notice about yourself—they are the things that make you so wonderfully you. You don't have to be perfect to be breathtaking. To me, your natural self is already more than enough.</p>
+
+    <p>I hope you never forget how precious you are. On the days when you doubt yourself, I hope you remember that there is someone who sees so much beauty in you, even in the little things you overlook. I feel lucky to know you, to care about you, and to have you in my life.</p>
+
+    <p>If I could give you one thing, it would be the ability to see yourself the way I see you: beautiful, rare, and impossible to replace.</p>
+
+    <p>Thank you for being you. This little gift is only a small way of reminding you how special you are to me. ❤️</p>
+
+    <div class="signature">With all my love,<br>Someone who adores you</div>
+  </article>
+  <div class="tiny">Made with love, just for you.</div>
+</div>
+<script>
+  const button = document.getElementById('giftButton');
+  const letter = document.getElementById('letter');
+  const hint = document.getElementById('hint');
+  button.addEventListener('click', () => {
+    button.classList.add('open');
+    hint.textContent = 'YOUR LETTER IS OPEN 💌';
+    window.setTimeout(() => {
+      letter.classList.add('show');
+      letter.scrollIntoView({behavior:'smooth', block:'start'});
+    }, 550);
+  });
+  for (let i=0;i<12;i++) {
+    const s=document.createElement('div'); s.className='sparkle'; s.textContent=['✦','♥','✧'][i%3];
+    s.style.left=(Math.random()*100)+'vw'; s.style.animationDelay=(Math.random()*4)+'s';
+    s.style.animationDuration=(4+Math.random()*4)+'s'; s.style.fontSize=(12+Math.random()*16)+'px';
+    document.body.appendChild(s);
+  }
+</script>
+</body>
+</html>
